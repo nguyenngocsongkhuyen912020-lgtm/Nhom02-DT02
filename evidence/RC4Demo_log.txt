@@ -1,0 +1,35 @@
+"C:\Users\LENOVO LOQ\.jdks\ms-21.0.8\bin\java.exe" "-javaagent:C:\Users\LENOVO LOQ\Java\IntelliJ IDEA Community Edition 2025.2.1\lib\idea_rt.jar=58258" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath "C:\Users\LENOVO LOQ\Documents\DT02-StreamCipher\target\classes" vn.edu.dt02.cipher.RC4Demo
+=== KSA: khóa = 4b6579 (3 byte) ===
+KSA i=  0 j= 75  hoán đổi S[0]<->S[75]  (S[i]=75, S[j]=0)
+KSA i=  1 j=177  hoán đổi S[1]<->S[177]  (S[i]=177, S[j]=1)
+KSA i=  2 j= 44  hoán đổi S[2]<->S[44]  (S[i]=44, S[j]=2)
+KSA i=  3 j=122  hoán đổi S[3]<->S[122]  (S[i]=122, S[j]=3)
+KSA i=  4 j=227  hoán đổi S[4]<->S[227]  (S[i]=227, S[j]=4)
+KSA i=  5 j= 97  hoán đổi S[5]<->S[97]  (S[i]=97, S[j]=5)
+KSA i=  6 j=178  hoán đổi S[6]<->S[178]  (S[i]=178, S[j]=6)
+KSA i=  7 j= 30  hoán đổi S[7]<->S[30]  (S[i]=30, S[j]=7)
+KSA i=  8 j=159  hoán đổi S[8]<->S[159]  (S[i]=159, S[j]=8)
+KSA i=  9 j=243  hoán đổi S[9]<->S[243]  (S[i]=243, S[j]=9)
+KSA i= 10 j= 98  hoán đổi S[10]<->S[98]  (S[i]=98, S[j]=10)
+KSA i= 11 j=230  hoán đổi S[11]<->S[230]  (S[i]=230, S[j]=11)
+KSA i= 12 j= 61  hoán đổi S[12]<->S[61]  (S[i]=61, S[j]=12)
+KSA i= 13 j=175  hoán đổi S[13]<->S[175]  (S[i]=175, S[j]=13)
+KSA i= 14 j= 54  hoán đổi S[14]<->S[54]  (S[i]=54, S[j]=14)
+KSA i= 15 j=144  hoán đổi S[15]<->S[144]  (S[i]=144, S[j]=15)
+... (chỉ in 16 bước đầu trong tổng 256 bước)
+S sau KSA (16 phần tử đầu): 4b 33 84 9d c0 c8 1d a8 4a f3 83 e4 12 70 82 90
+PRGA #1: i=1 j=51  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=129  K=S[t]=eb
+PRGA #2: i=2 j=183  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=74  K=S[t]=9f
+PRGA #3: i=3 j=84  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=177  K=S[t]=77
+PRGA #4: i=4 j=20  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=233  K=S[t]=81
+PRGA #5: i=5 j=220  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=128  K=S[t]=b7
+PRGA #6: i=6 j=249  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=250  K=S[t]=34
+PRGA #7: i=7 j=161  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=72  K=S[t]=ca
+PRGA #8: i=8 j=235  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=122  K=S[t]=72
+PRGA #9: i=9 j=222  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%256=239  K=S[t]=a7
+Bản mã   : bbf316e8d940af0ad3
+Kỳ vọng  : bbf316e8d940af0ad3
+Kết luận : KHỚP
+Giải mã  : Plaintext
+
+Process finished with exit code 0
