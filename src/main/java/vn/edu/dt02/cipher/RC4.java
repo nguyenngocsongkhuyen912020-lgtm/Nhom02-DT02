@@ -1,7 +1,5 @@
 package vn.edu.dt02.cipher;
 
-
-import java.io.PrintStream;
 import java.util.Arrays;
 
 /**
@@ -13,11 +11,14 @@ import java.util.Arrays;
  * Đối tượng RC4 có trạng thái: mỗi lần sinh keystream/mã hóa sẽ tiếp tục từ vị trí
  * hiện tại của PRGA. Muốn bắt đầu lại từ đầu keystream, gọi {@link #reset()}
  * hoặc dùng {@link #crypt(byte[], byte[])}.
+ *
+ * Chế độ từng bước: lớp này KHÔNG in gì ra màn hình. Khi bật chế độ từng bước
+ * và có {@link RC4Listener}, trạng thái KSA/PRGA được gửi sang listener (dưới dạng bản sao).
+ * Việc hiển thị/ghi log do RC4Trace đảm nhiệm.
  */
 public class RC4 {
 
     private static final int N = 256;
-    private static final int MAX_TRACE_KSA_LINES = 16;
 
     private final byte[] key;
     private final int[] s = new int[N];
@@ -26,18 +27,36 @@ public class RC4 {
     private long produced;
 
     private boolean trace;
-    private PrintStream out = System.out;
+    private RC4Listener listener;
 
-    /** Khởi tạo RC4 với khóa 1..256 byte; chạy KSA ngay. */
+    /** Khởi tạo RC4 với khóa 1..256 byte; chạy KSA ngay. Chế độ từng bước tắt. */
     public RC4(byte[] key) {
+        this(key, null);
+    }
+
+    /**
+     * Khởi tạo RC4 kèm listener. Nếu listener khác null thì chế độ từng bước được bật
+     * ngay từ đầu, nên listener nhận được cả các bước của KSA trong constructor.
+     */
+    public RC4(byte[] key, RC4Listener listener) {
         if (key == null || key.length == 0 || key.length > N) {
             throw new IllegalArgumentException("Khóa RC4 phải dài từ 1 đến 256 byte");
         }
         this.key = Arrays.copyOf(key, key.length);
+        this.listener = listener;
+        this.trace = listener != null;
         ksa();
     }
 
-    /** Bật/tắt chế độ hiển thị từng bước (KSA và PRGA). Áp dụng cho các thao tác sau đó. */
+    /** Đặt listener nhận trạng thái từng bước (null = không có). Áp dụng cho các thao tác sau đó. */
+    public void setListener(RC4Listener listener) {
+        this.listener = listener;
+    }
+
+    /**
+     * Bật/tắt chế độ từng bước. Chỉ có tác dụng khi đã đặt listener.
+     * Muốn quan sát cả KSA của một đối tượng đã tạo sẵn: setListener, setTrace(true), rồi {@link #reset()}.
+     */
     public void setTrace(boolean enabled) {
         this.trace = enabled;
     }
@@ -46,9 +65,8 @@ public class RC4 {
         return trace;
     }
 
-    /** Đổi luồng in log (mặc định System.out), tiện cho test và chụp minh chứng. */
-    public void setTraceOutput(PrintStream stream) {
-        this.out = stream == null ? System.out : stream;
+    private boolean tracing() {
+        return trace && listener != null;
     }
 
     /** Chạy lại KSA với cùng khóa, đưa keystream về vị trí ban đầu. */
@@ -56,30 +74,29 @@ public class RC4 {
         ksa();
     }
 
+    /** Trả về BẢN SAO của mảng S hiện tại (256 phần tử, giá trị 0..255). */
+    public int[] getStateCopy() {
+        return s.clone();
+    }
+
     /** KSA: khởi tạo S = 0..255 rồi xáo trộn theo khóa. */
     private void ksa() {
         for (int k = 0; k < N; k++) {
             s[k] = k;
         }
-        if (trace) {
-            out.println("=== KSA: khóa = " + toHex(key) + " (" + key.length + " byte) ===");
+        if (tracing()) {
+            listener.onKsaStart(key.clone());
         }
         int jj = 0;
         for (int k = 0; k < N; k++) {
             jj = (jj + s[k] + (key[k % key.length] & 0xFF)) % N;
             swap(k, jj);
-            if (trace && k < MAX_TRACE_KSA_LINES) {
-                out.printf("KSA i=%3d j=%3d  hoán đổi S[%d]<->S[%d]  (S[i]=%d, S[j]=%d)%n",
-                        k, jj, k, jj, s[k], s[jj]);
+            if (tracing()) {
+                listener.onKsaStep(k, jj, s.clone());
             }
         }
-        if (trace) {
-            out.println("... (chỉ in " + MAX_TRACE_KSA_LINES + " bước đầu trong tổng " + N + " bước)");
-            StringBuilder sb = new StringBuilder("S sau KSA (16 phần tử đầu): ");
-            for (int k = 0; k < 16; k++) {
-                sb.append(String.format("%02x ", s[k]));
-            }
-            out.println(sb.toString().trim());
+        if (tracing()) {
+            listener.onKsaEnd(s.clone());
         }
         i = 0;
         j = 0;
@@ -100,9 +117,8 @@ public class RC4 {
         int idx = (s[i] + s[j]) % N;
         int k = s[idx];
         produced++;
-        if (trace) {
-            out.printf("PRGA #%d: i=%d j=%d  hoán đổi S[i]<->S[j]  t=(S[i]+S[j])%%256=%d  K=S[t]=%02x%n",
-                    produced, i, j, idx, k);
+        if (tracing()) {
+            listener.onPrgaStep(produced, i, j, idx, k, s.clone());
         }
         return k;
     }
@@ -168,4 +184,3 @@ public class RC4 {
         return res;
     }
 }
-
