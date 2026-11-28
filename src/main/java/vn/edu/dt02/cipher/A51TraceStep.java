@@ -1,4 +1,4 @@
-package vn.edu.dt02;
+package vn.edu.dt02.cipher;
 
 public class A51TraceStep {
 

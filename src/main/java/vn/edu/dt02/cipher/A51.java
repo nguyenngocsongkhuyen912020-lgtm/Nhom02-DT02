@@ -1,5 +1,5 @@
 
-package vn.edu.dt02;
+package vn.edu.dt02.cipher;
 
 import java.util.ArrayList;
 import java.util.List;

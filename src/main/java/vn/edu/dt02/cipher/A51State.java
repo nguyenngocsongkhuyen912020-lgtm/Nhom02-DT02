@@ -1,4 +1,4 @@
-package vn.edu.dt02;
+package vn.edu.dt02.cipher;
 
 import java.util.Arrays;
 
