@@ -1,0 +1,94 @@
+C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.2.1\plugins\maven\lib\maven3\bin\mvn.cmd -Didea.version=2025.2.1 -Dmaven.ext.class.path=C:\Program Files\JetBrains\IntelliJ IDEA Community Edition 2025.2.1\plugins\maven\lib\maven-event-listener.jar -Djansi.passthrough=true -Dstyle.color=always -Dmaven.repo.local=C:\Users\LENOVO\.m2\repository org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test -f pom.xml
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -------------------< vn.edu.dt02:DT02-StreamCipher >--------------------
+[INFO] Building DT02-StreamCipher 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- surefire:3.2.5:test (default-cli) @ DT02-StreamCipher ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running vn.edu.dt02.cipher.A51Test
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.323 s -- in vn.edu.dt02.cipher.A51Test
+[INFO] Running vn.edu.dt02.cipher.RC4Test
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in vn.edu.dt02.cipher.RC4Test
+[INFO] Running vn.edu.dt02.service.ReuseDemoTest
+========== KEYSTREAM REUSE DEMO ==========
+Synthetic data - Educational use only
+
+[1] INPUT DATA
+P1: HELLO
+P1 (Hex): 48 45 4C 4C 4F
+P2: WORLD
+P2 (Hex): 57 4F 52 4C 44
+Shared keystream: 12 34 56 78 9A
+
+[2] ENCRYPTION
+C1 = P1 XOR K: 5A 71 1A 34 D5
+C2 = P2 XOR K: 45 7B 04 34 DE
+
+[3] KEYSTREAM REUSE
+C1 XOR C2: 1F 0A 1E 00 0B
+P1 XOR P2: 1F 0A 1E 00 0B
+Equal: true
+
+[4] PARTIAL RECOVERY
+Known P1 prefix: HEL
+Known P1 (Hex): 48 45 4C
+Recovered P2 (Hex): 57 4F 52
+Recovered P2 prefix: WOR
+Partial P2: WOR??
+
+[5] LIMITATIONS
+Recovery requires the same aligned keystream.
+Only positions with known plaintext are recovered.
+Unknown bytes cannot be determined by XOR alone.
+==========================================
+========== KEYSTREAM REUSE DEMO ==========
+Synthetic data - Educational use only
+
+[1] INPUT DATA
+P1: CAT
+P1 (Hex): 43 41 54
+P2: HOUSE
+P2 (Hex): 48 4F 55 53 45
+Shared keystream: 12 34 56 78 9A
+
+[2] ENCRYPTION
+C1 = P1 XOR K: 51 75 02
+C2 = P2 XOR K: 5A 7B 03 2B DF
+
+[3] KEYSTREAM REUSE
+Different lengths: comparing common prefix
+C1 XOR C2: 0B 0E 01
+P1 XOR P2: 0B 0E 01
+Equal: true
+
+[4] PARTIAL RECOVERY
+Known P1 prefix: CA
+Known P1 (Hex): 43 41
+Recovered P2 (Hex): 48 4F
+Recovered P2 prefix: HO
+Partial P2: HO???
+
+[5] LIMITATIONS
+Recovery requires the same aligned keystream.
+Only positions with known plaintext are recovered.
+Unknown bytes cannot be determined by XOR alone.
+==========================================
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.063 s -- in vn.edu.dt02.service.ReuseDemoTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 62, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.209 s
+[INFO] Finished at: 2026-11-29T17:16:35+07:00
+[INFO] ------------------------------------------------------------------------
