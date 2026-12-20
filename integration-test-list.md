@@ -1,26 +1,29 @@
 # DANH SÁCH KIỂM THỬ TÍCH HỢP – ĐT02 (A5/1 VÀ RC4)
 
-**Người phụ trách:** Lê Thị Mỹ Châu
+**Người phụ trách:** Lê Thị Mỹ Châu  
 **Nhiệm vụ:** Kiểm thử tích hợp, thu thập minh chứng và đóng gói dự án.
 
-> **Trạng thái:** Phần A (chuẩn bị và kiểm tra ban đầu) đã hoàn thành. Các ca kiểm thử TH01–TH15 thông qua `Main.java` chưa được thực hiện vì đang chờ bản tích hợp của Quỳnh Trân và hai lớp Trace của Thúy Hằng.
+> **Trạng thái:** Phần A (chuẩn bị và kiểm tra ban đầu) đã hoàn thành; đã xác nhận 62/62 unit test Pass ngày 07/12/2026. Các ca kiểm thử TH01–TH15 thông qua `Main.java` chưa được thực hiện vì `Main.java` trên nhánh `main` mới chỉ chứa code khung mặc định (lỗi `LI02`) và hai lớp Trace của Thúy Hằng đang chờ merge từ PR #9.
 >
 > Không tự điền Pass/Fail khi chưa chạy kiểm thử thực tế. Số thứ tự các mục menu sẽ được cập nhật sau khi kiểm tra `Main.java`.
 
-## 1. Nhật ký công việc đã hoàn thành (30/11/2026)
+## 1. Nhật ký công việc đã hoàn thành
 
 | STT | Công việc | Trạng thái | Ghi chú |
 |---|---|---|---|
-| 1 | Lấy mã nguồn, kiểm tra nhánh `main` và chạy `git pull` | Hoàn thành | Kết quả: `Already up to date` |
-| 2 | Tạo nhánh `docs/integration` | Hoàn thành | Nhánh phục vụ tài liệu kiểm thử và đóng gói |
-| 3 | Tạo `integration-test-list.md` | Hoàn thành | Đã xây dựng khung TH01–TH15 |
-| 4 | Tạo `packaging-checklist.md` | Hoàn thành | Đã xây dựng checklist đóng gói |
-| 5 | Commit, push hai file và tạo PR #5 | Hoàn thành | PR #5: `docs/integration` → `main`; chưa merge |
-| 6 | Gửi yêu cầu review PR #5 | Hoàn thành | Reviewer: `thuytrang24`; đang chờ phản hồi |
-| 7 | Xem xét PR #3 – ReuseDemo của Thu An | Hoàn thành phần xem xét | PR #3 đã được merge vào `main`; việc đăng nhận xét review cần Châu xác nhận |
-| 8 | Chạy `mvn test` trên nhánh `main` | Hoàn thành | Có 40 test chạy thành công; xem mục 2 |
-| 9 | Chụp ảnh kết quả Maven test | Đã chụp | File dự kiến trong `evidence/`: `maven_test_main_40_pass.png.png` |
-| 10 | Phát hiện `RC4Test.java` bị xóa khỏi `main` | Hoàn thành | Đã xác định commit xóa; lập lỗi LI01 và chuẩn bị thông báo nhóm |
+| 1 | Lấy mã nguồn, kiểm tra nhánh `main` và chạy `git pull` (30/11/2026) | Hoàn thành | Kết quả: `Already up to date` |
+| 2 | Tạo nhánh `docs/integration` (30/11/2026) | Hoàn thành | Nhánh phục vụ tài liệu kiểm thử và đóng gói |
+| 3 | Tạo `integration-test-list.md` (30/11/2026) | Hoàn thành | Đã xây dựng khung TH01–TH15 |
+| 4 | Tạo `packaging-checklist.md` (30/11/2026) | Hoàn thành | Đã xây dựng checklist đóng gói |
+| 5 | Commit, push hai file và tạo PR #5 (30/11/2026) | Hoàn thành | PR #5: `docs/integration` → `main`; chưa merge |
+| 6 | Gửi yêu cầu review PR #5 (30/11/2026) | Hoàn thành | Reviewer: `thuytrang24`; đang chờ phản hồi |
+| 7 | Xem xét PR #3 – ReuseDemo của Thu An (30/11/2026) | Hoàn thành phần xem xét | PR #3 đã được merge vào `main`; việc đăng nhận xét review cần Châu xác nhận |
+| 8 | Chạy `mvn test` trên nhánh `main` (30/11/2026) | Hoàn thành | Có 40 test chạy thành công; xem mục 2 |
+| 9 | Chụp ảnh kết quả Maven test (30/11/2026) | Đã chụp | File dự kiến trong `evidence/`: `maven_test_main_40_pass.png.png` |
+| 10 | Phát hiện `RC4Test.java` bị xóa khỏi `main` (30/11/2026) | Hoàn thành | Đã xác định commit xóa; lập lỗi `LI01` và chuẩn bị thông báo nhóm |
+| 11 | Cập nhật code từ `main` và chạy lại `mvn test` (07/12/2026) | Hoàn thành | `RC4Test.java` đã được khôi phục; 62/62 test chạy thành công (`BUILD SUCCESS`) |
+| 12 | Lưu minh chứng 62/62 test Pass và cập nhật `README.md` (07/12/2026) | Hoàn thành | Ảnh lưu tại `evidence/01-unit-test-62-pass.png` |
+| 13 | Kiểm tra PR #9 (`feature/trace`) và chạy thử `Main.java` trên `main` (07/12/2026) | Hoàn thành | Đã review PR #9 (62/62 test & `TraceDemo` chạy tốt); phát hiện `Main.java` trên `main` mới chỉ có code khung mặc định (`Hello and welcome!`), lập lỗi `LI02` |
 
 ### 1.1. Kết quả xem xét PR #3 (ReuseDemo)
 
@@ -36,7 +39,7 @@ Qua xem xét phần mã nguồn và kết quả kiểm thử của ReuseDemo, gh
 
 ## 2. Kết quả chạy `mvn test` trên nhánh main
 
-**Ngày thực hiện:** 30/11/2026  
+**Ngày thực hiện ban đầu:** 30/11/2026  
 **Nhánh:** `main`  
 **Trạng thái Git:** Đã chạy `git pull`, kết quả `Already up to date`.  
 **Công cụ:** Maven tích hợp trong IntelliJ IDEA, thực hiện tại Lifecycle → test.
@@ -50,7 +53,7 @@ Qua xem xét phần mã nguồn và kết quả kiểm thử của ReuseDemo, gh
 
 **Kết quả:** `BUILD SUCCESS`.
 
-Nhận xét:
+Nhận xét ngày 30/11/2026:
 
 - Hai lớp `A51Test` và `ReuseDemoTest` có tổng cộng 40 test được thực thi thành công.
 - `RC4Test` không xuất hiện trong kết quả chạy trên `main`, do file kiểm thử này hiện không còn trong mã nguồn của nhánh.
@@ -63,14 +66,25 @@ Nhận xét:
 
 Các số liệu trên là kết quả được thành viên báo cáo ở những thời điểm khác nhau, không thay thế kết quả chạy thực tế trên `main` ngày 30/11/2026.
 
-**Minh chứng:** `evidence/maven_test_main_40_pass.png.png`.
+**Minh chứng ban đầu:** `evidence/maven_test_main_40_pass.png.png`.
+
+### 2.1. Kết quả chạy `mvn test` ngày 07/12/2026 (sau khi khôi phục RC4Test)
+
+| Lớp kiểm thử | Số test chạy | Failures | Errors | Skipped |
+|---|---:|---:|---:|---:|
+| `A51Test` | 20 | 0 | 0 | 0 |
+| `RC4Test` | 22 | 0 | 0 | 0 |
+| `ReuseDemoTest` | 20 | 0 | 0 | 0 |
+| **Tổng số test thực tế** | **62** | **0** | **0** | **0** |
+
+**Kết quả:** `BUILD SUCCESS`. **Minh chứng:** `evidence/01-unit-test-62-pass.png`.
 
 ## 3. Danh sách ca kiểm thử tích hợp thông qua Main.java
 
 **Môi trường thực hiện:**
 
-- JDK: Chờ nhóm xác nhận phiên bản sử dụng chính thức (log biên dịch hiện có ghi target 21).
-- Maven: Chưa xác nhận phiên bản.
+- JDK: Chờ nhóm xác nhận phiên bản sử dụng chính thức (`pom.xml` hiện cấu hình target 21).
+- Maven: Maven tích hợp trong IntelliJ IDEA.
 - Phiên bản mã nguồn (commit): Cập nhật khi thực hiện kiểm thử.
 - Ngày chạy: Cập nhật khi thực hiện kiểm thử.
 
@@ -100,14 +114,13 @@ Các giá trị mong đợi được đối chiếu với `tests/rc4-test-vector
 
 | Mã lỗi | Mô tả lỗi | Bước tái hiện | Module/người phụ trách | Trạng thái | Xác nhận sau khi sửa |
 |---|---|---|---|---|---|
-| LI01 | `RC4Test.java` gồm 22 test bị xóa khỏi nhánh `main` tại commit `8129213` ngày 29/11/2026. File được thêm trước đó ở commit `43d923b`. Commit xóa ghi nhận 234 dòng bị xóa. Khi chạy `mvn test` trên `main`, chỉ có 40 test của A51Test và ReuseDemoTest được thực thi, không có RC4Test. | Chạy `git checkout main`, `git pull`, sau đó chạy `mvn test`. Kiểm tra thư mục `src/test/java/vn/edu/dt02/cipher` và lịch sử Git. | Song Khuyên (tác giả phần RC4Test), Thùy Trang (phụ trách bộ kiểm thử chung). | Mới phát hiện; đã soạn nội dung thông báo nhóm, chờ xác nhận việc xóa file có chủ đích hay không. | Chưa xác nhận. Sau khi nhóm thống nhất hướng xử lý, Châu chạy lại `mvn test` và cập nhật kết quả thực tế. |
+| LI01 | `RC4Test.java` gồm 22 test bị xóa khỏi nhánh `main` tại commit `8129213` ngày 29/11/2026. Khi chạy `mvn test` trên `main` ngày 30/11/2026, chỉ có 40 test của `A51Test` và `ReuseDemoTest` được thực thi. | Chạy `git checkout main`, `git pull`, sau đó chạy `mvn test`. Kiểm tra thư mục `src/test/java/vn/edu/dt02/cipher` và lịch sử Git. | Song Khuyên (tác giả phần RC4Test), Thùy Trang (phụ trách bộ kiểm thử chung). | **Đã giải quyết** – File `RC4Test.java` (22 test) đã được khôi phục lên nhánh `main`. | Đã xác nhận ngày 07/12/2026: Chạy Maven `test` trên `main` đạt **62/62 test Pass** (`BUILD SUCCESS`). Minh chứng: `evidence/01-unit-test-62-pass.png`. |
+| LI02 | File `src/main/java/vn/edu/dt02/Main.java` trên nhánh `main` hiện vẫn là code khung mặc định ban đầu (`Hello and welcome!`), chưa có menu tích hợp các chức năng A5/1, RC4, Trace và ReuseDemo (PR #7 trước đó của Quỳnh Trân đã đóng mà chưa merge). | Chạy `Main.main()` trên nhánh `main` ngày 07/12/2026, chương trình chỉ in `Hello and welcome! i = 1..5`. | Quỳnh Trân | Mới phát hiện; đang báo nhóm để Quỳnh Trân đẩy bản tích hợp `Main.java` lên GitHub. | Chưa xác nhận. Sau khi `Main.java` được tích hợp vào `main`, Châu sẽ chạy đủ 15 ca `TH01`–`TH15`. |
 
 **Bằng chứng Git liên quan LI01:**
 
 - Commit thêm RC4Test: `43d923b` – `RC4: dùng RC4Listener, thêm RC4Test và vector thử`.
 - Commit xóa RC4Test: `8129213` – `Delete src/test/java/vn/edu/dt02/cipher/RC4Test.java`.
 - Kiểm tra lịch sử cho thấy commit `8129213` nằm trong lịch sử tổ tiên của `main`.
-- Nhánh `origin/feature/rc4` vẫn có file `src/test/java/vn/edu/dt02/cipher/RC4Test.java`.
 
-**Kết luận:** Cần trao đổi với nhóm để xác nhận lý do xóa và thống nhất phương án xử lý. Không tự ý khôi phục hoặc merge nhánh khi chưa có sự thống nhất.
-
+**Kết luận:** Bộ kiểm thử đơn vị (62 test) đã hoàn thiện và chạy đạt 100%. Đang chờ Quỳnh Trân hoàn thiện và đẩy bản tích hợp `Main.java` (`LI02`) cùng việc hợp nhất PR #9 (`feature/trace`) của Thúy Hằng để tiến hành kiểm thử tích hợp thực tế từ `TH01` đến `TH15`.

@@ -41,9 +41,9 @@ public class RC4Trace implements RC4Listener {
         ksaCount = 0;
 
         out.println("\n========== RC4 TRACE ==========");
-        out.println("GIAI DOAN KSA - KHOI TAO VA XAO TRON S");
-        out.println("Khoa: " + formatKey(key));
-        out.println("Muc chi tiet: " + detail);
+        out.println("GIAI ĐOẠN KSA - KHỞI TẠO VÀ XÁO TRỘN S");
+        out.println("Khóa: " + formatKey(key));
+        out.println("Mức chi tiết: " + detail);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class RC4Trace implements RC4Listener {
         }
 
         out.printf(
-                "[KSA #%03d] i=%d, j=%d | Hoan doi S[%d] va S[%d]%n",
+                "[KSA #%03d] i=%d, j=%d | Hoán đổi S[%d] và S[%d]%n",
                 ksaCount, i, j, i, j
         );
 
@@ -69,9 +69,9 @@ public class RC4Trace implements RC4Listener {
 
     @Override
     public void onKsaEnd(int[] sCopy) {
-        out.println("\nKET THUC KSA");
-        out.println("Tong so buoc: " + ksaCount);
-        out.println("Trang thai S: " + formatS(sCopy));
+        out.println("\nKẾT THÚC KSA");
+        out.println("Tổng số bước: " + ksaCount);
+        out.println("Trạng thái S: " + formatS(sCopy));
     }
 
     // ================= PRGA =================
@@ -81,7 +81,7 @@ public class RC4Trace implements RC4Listener {
                            int t, int k, int[] sCopy) {
 
         if (n == 1) {
-            out.println("\nGIAI DOAN PRGA - SINH KEYSTREAM");
+            out.println("\nGIAI ĐOẠN PRGA - SINH KEYSTREAM");
         }
 
         out.printf(
@@ -92,7 +92,7 @@ public class RC4Trace implements RC4Listener {
         out.println("S = " + formatS(sCopy));
     }
 
-    // ================= HIEN THI DU LIEU =================
+    // ================= HIỂN THỊ DỮ LIỆU =================
 
     private String formatKey(byte[] key) {
         if (key == null) {
@@ -106,6 +106,7 @@ public class RC4Trace implements RC4Listener {
             }
             sb.append(String.format("%02X", key[i] & 0xFF));
         }
+
         return sb.append("]").toString();
     }
 
@@ -127,9 +128,9 @@ public class RC4Trace implements RC4Listener {
         }
 
         if (limit < s.length) {
-            sb.append(" ... con ")
+            sb.append(" ... còn ")
                     .append(s.length - limit)
-                    .append(" phan tu");
+                    .append(" phần tử");
         }
 
         return sb.append("]").toString();
