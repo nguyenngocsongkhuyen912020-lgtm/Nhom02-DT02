@@ -1,8 +1,8 @@
 # ĐỀ TÀI ĐT02 – MÔ PHỎNG MẬT MÃ DÒNG A5/1 VÀ RC4
 
-Chương trình mô phỏng hai thuật toán mật mã dòng **A5/1** và **RC4**, hỗ trợ theo dõi quá trình sinh keystream từng bước, đối chiếu đầu ra RC4 với vector thử chuẩn và minh họa hiện tượng dùng lại keystream ($C_1 \oplus C_2 = P_1 \oplus P_2$).
+Chương trình mô phỏng hai thuật toán mật mã dòng **A5/1** và **RC4** chạy trên Console, hỗ trợ theo dõi quá trình sinh keystream từng bước (Trace), đối chiếu đầu ra RC4 với vector thử chuẩn và minh họa hiện tượng dùng lại keystream ($C_1 \oplus C_2 = P_1 \oplus P_2$).
 
-> **Phạm vi an toàn:** A5/1 và RC4 là các thuật toán mật mã cũ, không được khuyến nghị dùng để bảo vệ dữ liệu thực. Dự án chỉ sử dụng khóa thử nghiệm và dữ liệu giả lập phục vụ mục đích học tập.
+> **Phạm vi an toàn:** A5/1 và RC4 là các thuật toán mật mã cũ, có nhiều hạn chế về bảo mật và không được khuyến nghị dùng cho hệ thống thực tế. Dự án chỉ sử dụng khóa thử nghiệm và dữ liệu giả lập phục vụ mục đích học tập.
 
 ---
 
@@ -10,30 +10,32 @@ Chương trình mô phỏng hai thuật toán mật mã dòng **A5/1** và **RC4
 - **Ngôn ngữ:** Java 21 (`maven.compiler.source` / `target` = 21 theo cấu hình `pom.xml`)
 - **Công cụ quản lý & Build:** Apache Maven
 - **Thư viện kiểm thử:** JUnit Jupiter 5.10.2
+- **Môi trường phát triển & Giao diện:** IntelliJ IDEA, Console (định dạng HEX và UTF-8)
 
 ---
 
 ## 2. Cấu trúc thư mục dự án
 
     DT02-StreamCipher/
-    ├── evidence/                  # Ảnh chụp màn hình và log minh chứng kiểm thử
+    ├── evidence/                      # Ảnh chụp màn hình và log minh chứng kiểm thử
+    │   └── Main_Integration/          # Ảnh minh chứng quá trình tích hợp và kiểm thử Main
     ├── src/
     │   ├── main/java/vn/edu/dt02/
-    │   │   ├── cipher/            # Cài đặt A5/1 (A51, A51State, A51TraceStep) và RC4 (RC4, RC4Listener, RC4Demo)
-    │   │   ├── service/           # Mô phỏng tái sử dụng keystream (ReuseDemo)
-    │   │   └── Main.java          # Điểm vào chương trình chính
+    │   │   ├── cipher/                # A5/1 (A51, A51State, A51Trace, A51TraceStep) và RC4 (RC4, RC4Listener, RC4Demo, RC4Trace)
+    │   │   ├── service/               # Mô phỏng tái sử dụng keystream (ReuseDemo)
+    │   │   └── Main.java              # Điểm vào chương trình chính (đã tích hợp menu)
     │   └── test/java/vn/edu/dt02/
-    │       ├── cipher/            # Kiểm thử đơn vị A51Test (20 test) và RC4Test (22 test)
-    │       └── service/           # Kiểm thử đơn vị ReuseDemoTest (20 test)
+    │       ├── cipher/                # Kiểm thử đơn vị A51Test (20 test) và RC4Test (22 test)
+    │       └── service/               # Kiểm thử đơn vị ReuseDemoTest (20 test)
     ├── tests/
-    │   └── rc4-test-vectors.md    # Vector thử chuẩn của RC4 (nguồn Wikipedia và RFC 6229)
+    │   └── rc4-test-vectors.md        # Vector thử chuẩn của RC4 (nguồn Wikipedia và RFC 6229)
     ├── .gitignore
-    ├── integration-test-list.md   # Danh sách kiểm thử tích hợp TH01–TH15 và nhật ký
-    ├── packaging-checklist.md     # Danh sách kiểm tra cấu trúc đóng gói sản phẩm
-    ├── pom.xml                    # Cấu hình Maven và dependencies
-    ├── README.md                  # Hướng dẫn cài đặt, chạy chương trình và kiểm thử
-    └── TEST_CASES.md              # Bảng tổng hợp ca kiểm thử đơn vị của nhóm
-
+    ├── integration-test-list.md       # Danh sách kiểm thử tích hợp TH01–TH15 và nhật ký
+    ├── packaging-checklist.md         # Danh sách kiểm tra cấu trúc đóng gói sản phẩm
+    ├── pom.xml                        # Cấu hình Maven và dependencies
+    ├── README.md                      # Hướng dẫn cài đặt, chạy chương trình và kiểm thử
+    └── TEST_CASES.md                  # Bảng tổng hợp ca kiểm thử đơn vị của nhóm
+    
 ---
 
 ## 3. Hướng dẫn cài đặt và chạy dự án
@@ -50,16 +52,37 @@ Mở dự án bằng IntelliJ IDEA, mở cửa sổ **Maven** bên cạnh phải
 ### 3.3. Chạy chương trình chính
 - Trong cây thư mục dự án, mở `src/main/java/vn/edu/dt02/Main.java`.
 - Bấm chuột phải vào file `Main.java` và chọn **Run 'Main.main()'**.
-- *(Lưu ý hiện trạng: `Main.java` hiện mới chứa khung khởi tạo dự án; giao diện menu tích hợp đầy đủ A5/1, RC4, Trace và ReuseDemo đang được nhóm hoàn thiện).*
+- Khi chương trình hiển thị menu Console, nhập số tương ứng để lựa chọn chức năng.
 
 ---
 
-## 4. Quy ước dữ liệu đầu vào thử nghiệm
-- **Thuật toán A5/1:**
-    - Khóa đầu vào bắt buộc có độ dài **đúng 8 byte** (ví dụ chuỗi UTF-8 `"12345678"`).
-    - Tham số độ dài keystream truyền vào được tính theo **số byte** (1 byte = 8 bit).
-- **Thuật toán RC4:**
-    - Khóa đầu vào có độ dài từ **1 đến 256 byte**.
-    - Các vector thử chuẩn được lưu tại `tests/rc4-test-vectors.md` (ví dụ khóa `Key`, bản rõ `Plaintext` → bản mã hex `BBF316E8D940AF0AD3`).
-- **Demo dùng lại Keystream:**
-    - Sử dụng hai bản rõ giả lập mã hóa chung một chuỗi khóa để kiểm chứng $C_1 \oplus C_2 = P_1 \oplus P_2$ và khôi phục một phần bản rõ khi biết trước một đoạn dữ liệu tương ứng.
+## 4. Hướng dẫn sử dụng & Quy ước dữ liệu thử nghiệm
+
+### 4.1. Menu chính
+
+| Lựa chọn | Chức năng |
+|---|---|
+| 1 | Thuật toán A5/1 (sinh keystream, mã hóa, giải mã, Trace) |
+| 2 | Thuật toán RC4 (sinh keystream, mã hóa, giải mã, Trace KSA/PRGA) |
+| 3 | Demo sử dụng lại Keystream (ReuseDemo) |
+| 0 | Thoát chương trình |
+
+### 4.2. Thuật toán A5/1
+- Khóa đầu vào bắt buộc có độ dài **đúng 8 byte** (ví dụ chuỗi UTF-8 `"12345678"` hoặc hex `1234567890ABCDEF`).
+- Tham số độ dài keystream truyền vào tính theo **số byte** (1 byte = 8 bit).
+- Ví dụ kiểm thử nhanh: Khóa HEX `1234567890ABCDEF`, độ dài 16 byte, bản rõ `HELLO WORLD` → Keystream `2119b71597229824084061d38ac1f025`, bản mã `695cfb59d802cf6b5a0c25`.
+
+### 4.3. Thuật toán RC4
+- Khóa đầu vào có độ dài từ **1 đến 256 byte**.
+- Các vector thử chuẩn lưu tại `tests/rc4-test-vectors.md`.
+- Ví dụ kiểm thử nhanh: Khóa `Key` (HEX `4B6579`), bản rõ `Plaintext`, độ dài 16 byte → Keystream `eb9f7781b734ca72a7194a2867b64295`, bản mã hex `bbf316e8d940af0ad3`.
+
+### 4.4. Demo dùng lại Keystream (ReuseDemo)
+- Sử dụng hai bản rõ giả lập mã hóa chung một keystream để kiểm chứng $C_1 \oplus C_2 = P_1 \oplus P_2$ và khôi phục một phần bản rõ khi biết trước đoạn dữ liệu tương ứng.
+- Ví dụ mặc định: `P1 = HELLO`, `P2 = WORLD`, keystream `12 34 56 78 9A` → `Equal: true`, `Recovered P2 prefix: WOR`, `Partial P2: WOR??`.
+
+---
+
+## 5. Tài liệu & Kiểm thử
+- Chi tiết các ca kiểm thử tích hợp `TH01`–`TH15` và nhật ký lỗi được quản lý tại `integration-test-list.md`.
+- Danh sách kiểm tra đóng gói sản phẩm được lưu tại `packaging-checklist.md`.
