@@ -86,3 +86,10 @@ Mở dự án bằng IntelliJ IDEA, mở cửa sổ **Maven** bên cạnh phải
 ## 5. Tài liệu & Kiểm thử
 - Chi tiết các ca kiểm thử tích hợp `TH01`–`TH15` và nhật ký lỗi được quản lý tại `integration-test-list.md`.
 - Danh sách kiểm tra đóng gói sản phẩm được lưu tại `packaging-checklist.md`.
+
+---
+
+## 6. Video Demo
+- Link video demo (`video.mp4`, ~86.8 MB): [https://drive.google.com/drive/folders/1Cy42IXmoS_kqsVD6A5F7PR9gUe2cqGd0?usp=drive_link]
+- Thời lượng: ~05:30 (trình bày tổng quan, mô phỏng A5/1, RC4, demo dùng lại keystream, kiểm thử tích hợp và đóng gói).
+- Lưu ý: Hai thuật toán A5/1 và RC4 trong đề tài chỉ phục vụ mục đích học tập và nghiên cứu.
